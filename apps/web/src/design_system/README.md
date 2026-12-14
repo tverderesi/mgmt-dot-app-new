@@ -15,6 +15,14 @@ Light and dark use tints or shades of the same four colors for legibility.
 Status labels remain visible; color is never the only signal. Keep feature
 data, copy and actions out of shared components.
 
+## Shared app views
+
+The dashboard, project workspace, and masthead render through
+`@tverderesi/shared-ds/mgmt` and scoped `styles/mgmt.css`. The app still supplies
+labels, semantic tokens, routes, original SVG artwork, and actions. The package
+cannot read the catalog or change tasks; it renders the app's inputs and returns
+user intent through callbacks.
+
 ## Tooltip
 
 The app consumes Button and Tooltip from [shared_ds](https://github.com/tverderesi/shared_ds).
