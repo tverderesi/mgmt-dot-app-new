@@ -18,14 +18,14 @@ data, copy and actions out of shared components.
 ## Shared app views
 
 The dashboard, project workspace, and masthead render through
-`@tverderesi/shared-ds/mgmt` and scoped `styles/mgmt.css`. The app still supplies
+`@tverderesi/trellis/mgmt` and scoped `styles/mgmt.css`. The app still supplies
 labels, semantic tokens, routes, original SVG artwork, and actions. The package
 cannot read the catalog or change tasks; it renders the app's inputs and returns
 user intent through callbacks.
 
 ## Tooltip
 
-The app consumes Button and Tooltip from [shared_ds](https://github.com/tverderesi/shared_ds).
+The app consumes Button and Tooltip from [Trellis](https://github.com/tverderesi/trellis).
 The pinned npm tarball in `apps/web/vendor` works with frozen installs while no
 registry release is available. Only neutral component CSS is imported; this app
 sets the `--ds-*` theme contract from its four brand anchors.

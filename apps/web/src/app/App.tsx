@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { MgmtMasthead } from '@tverderesi/shared-ds/mgmt';
-import { TooltipProvider } from '@tverderesi/shared-ds/tooltip';
+import { MgmtMasthead } from '@tverderesi/trellis/mgmt';
+import { TooltipProvider } from '@tverderesi/trellis/tooltip';
 import { modes, useAppearance } from '../design_system/use-appearance';
 import DashboardPage from '../features/dashboard/pages/DashboardPage';
 import ProjectWorkspacePage from '../features/project_workspace/pages/ProjectWorkspacePage';
