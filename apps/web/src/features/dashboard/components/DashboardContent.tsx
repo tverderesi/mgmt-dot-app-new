@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Collection } from '../../../design_system/Collection';
-import { Tooltip } from '../../../design_system/Tooltip';
+import { Tooltip } from '@tverderesi/shared-ds/tooltip';
 import { useDashboard } from '../store';
 
 export function DashboardContent() {
