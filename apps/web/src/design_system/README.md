@@ -22,9 +22,10 @@ theme, copy, and actions. The dashboard and workspace compile from their
 respective feature folders. `workspace-layout.css` holds the app's scoped
 composition styles; it is not an export from the reusable package.
 
-Tessellate owns neutral Button, Tooltip, and native Select. Both masthead
+Tessellate owns neutral Button, Tooltip, Select, Checkbox, Progress, and Field. Both masthead
 preferences use shared Select, with labels, option translations, persistence
-and theme state owned here. Keep the UI unchanged when replacing a primitive.
+and theme state owned here. The workspace uses shared native Checkbox and
+Progress without changing the task row or progress styles, and Field wires the visible task label to its input. Keep the UI unchanged when replacing a primitive.
 Check the dashboard and project at desktop and phone widths, keyboard focus,
 locale changes, and fixture task flow.
 

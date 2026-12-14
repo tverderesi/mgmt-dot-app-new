@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.0.0",
-    "@tverderesi/tessellate": "file:vendor/tverderesi-tessellate-0.4.0.tgz",
+    "@tverderesi/tessellate": "file:vendor/tverderesi-tessellate-0.7.0.tgz",
     "i18next": "^25.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
