@@ -47,6 +47,8 @@
 :where(.mgmt-ui) .task-rename-form { grid-column: 1 / -1; padding-top: .5rem; }
 :where(.mgmt-ui) .task-rename-error { flex-basis: 100%; }
 @media (max-width: 560px) {
+  :where(.mgmt-ui) .task-list li { grid-template-columns: minmax(0, 1fr); }
+  :where(.mgmt-ui) .task-row-actions { justify-content: start; padding-inline-start: 1.7rem; }
   :where(.mgmt-ui) .workspace-banner > div { padding: 1rem; width: 76%; }
   :where(.mgmt-ui) .collection-items { grid-template-columns: minmax(0, 1fr); }
 }
