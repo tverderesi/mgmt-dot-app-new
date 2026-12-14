@@ -15,13 +15,18 @@ Light and dark use tints or shades of the same four colors for legibility.
 Status labels remain visible; color is never the only signal. Keep feature
 data, copy and actions out of shared components.
 
-## Shared app views
+## Ownership
 
-The dashboard, project workspace, and masthead render through
-`@tverderesi/tessellate/mgmt` and scoped `styles/mgmt.css`. The app still supplies
-labels, semantic tokens, routes, original SVG artwork, and actions. The package
-cannot read the catalog or change tasks; it renders the app's inputs and returns
-user intent through callbacks.
+Mgmt.app owns the masthead, dashboard, workspace, layouts, original SVG artwork,
+theme, copy, and actions. The dashboard and workspace compile from their
+respective feature folders. `workspace-layout.css` holds the app's scoped
+composition styles; it is not an export from the reusable package.
+
+Tessellate owns neutral Button, Tooltip, and native Select. Both masthead
+preferences use shared Select, with labels, option translations, persistence
+and theme state owned here. Keep the UI unchanged when replacing a primitive.
+Check the dashboard and project at desktop and phone widths, keyboard focus,
+locale changes, and fixture task flow.
 
 ## Tooltip
 
