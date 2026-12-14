@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { Button } from '@tverderesi/tessellate/button';
 import { Tooltip } from '@tverderesi/tessellate/tooltip';
 
 export function Collection({ title, count, countLabel, empty, children }: {
@@ -22,7 +23,9 @@ export function CollectionCard({ title, subtitle, action }: {
     <h3>{title}</h3>
     {subtitle !== undefined && <p>{subtitle}</p>}
     {action && <Tooltip {...action.tooltip}>
-      <a className="rose-action" href={action.href} aria-label={action.accessibleLabel}>{action.label}</a>
+      <Button asChild unstyled>
+        <a className="rose-action" href={action.href} aria-label={action.accessibleLabel}>{action.label}</a>
+      </Button>
     </Tooltip>}
   </li>;
 }

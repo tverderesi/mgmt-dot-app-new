@@ -1,3 +1,4 @@
+import { Button } from '@tverderesi/tessellate/button';
 import type { ReactNode } from 'react';
 
 export function WorkspaceBanner({ children }: { children: ReactNode }) {
@@ -12,6 +13,6 @@ export function WorkspaceState({ state, message, retry }: {
   if (state === 'pending') return <p role="status">{message}</p>;
   if (state === 'not-found') return <h1>{message}</h1>;
   return retry
-    ? <div role="alert"><p>{message}</p><button type="button" disabled={retry.disabled} onClick={retry.onClick}>{retry.label}</button></div>
+    ? <div role="alert"><p>{message}</p><Button unstyled type="button" disabled={retry.disabled} onClick={retry.onClick}>{retry.label}</Button></div>
     : <p role="alert">{message}</p>;
 }
