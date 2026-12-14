@@ -19,3 +19,15 @@ Tailwind values and button variant, and outlined badge/grouped row treatment fro
 `features/project/projectTasks`. The new views use their own Zod entities, service,
 hooks, and Context in place of Relay. Full legacy navigation, editable project and
 client records, task notes and backend persistence remain follow-up work.
+
+## Rename a task
+
+Open a project and choose **Rename** beside the task. The selected title is
+focused for editing. Enter submits a changed, nonblank title; Escape or Cancel
+discards it. After save or cancel, focus returns to the same row's Rename
+button. While writing, the editor prevents a second mutation. A failed write
+keeps the draft and the original task visible for retry.
+
+The validated `rename` change preserves the task ID, status, position and
+derived project progress. This writes only to the same browser-local sample
+project. It does not add a server or sync capability.

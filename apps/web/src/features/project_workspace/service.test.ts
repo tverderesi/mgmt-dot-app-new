@@ -37,3 +37,30 @@ test('corrupt local data falls back to the validated sample', () => {
   const corrupted = loadProject('website', { ...memory(), getItem: () => '{"unrelated":true}' });
   assert.deepEqual(corrupted, normal);
 });
+
+test('renames the selected task without changing its identity, status, order or scope', () => {
+  const storage = memory();
+  const before = loadProject('website', storage)!;
+  const other = loadProject('archive', storage);
+  const selected = before.tasks[0];
+  assert.ok(selected);
+  const expected = [{ ...selected, title: 'Revisão do projeto' }, ...before.tasks.slice(1)];
+
+  const saved = saveProjectTask('website', { type: 'rename', id: selected.id, title: '  Revisão do projeto  ' }, storage);
+  assert.deepEqual(saved.tasks, expected);
+  assert.deepEqual(loadProject('website', storage)?.tasks, expected);
+  assert.deepEqual(projectProgress(saved.tasks), projectProgress(before.tasks));
+  assert.deepEqual(loadProject('archive', storage), other);
+});
+
+test('leaves stored project tasks intact after invalid, stale or failed renames', () => {
+  const storage = memory();
+  const before = saveProjectTask('website', { type: 'add', id: 'local', title: 'Local draft' }, storage);
+  assert.throws(() => saveProjectTask('website', { type: 'rename', id: 'local', title: '  ' }, storage));
+  assert.throws(() => saveProjectTask('website', { type: 'rename', id: 'local', title: 'a'.repeat(121) }, storage));
+  assert.throws(() => saveProjectTask('website', { type: 'rename', id: 'stale', title: 'Replacement' }, storage));
+  assert.throws(() => saveProjectTask('website', { type: 'rename', id: 'local', title: 'Replacement' }, {
+    ...storage, setItem: () => { throw new Error('Unavailable'); },
+  }));
+  assert.deepEqual(loadProject('website', storage), before);
+});
