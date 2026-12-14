@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { MgmtProjectPage, MgmtWorkspaceState } from '@tverderesi/tessellate/mgmt';
+import { WorkspaceState } from '../../../design_system/components/WorkspaceLayout';
 import { ProjectWorkspaceProvider, useWorkspace } from '../store';
 import { ProjectOverview } from '../components/ProjectOverview';
 import { ProjectTasks } from '../components/ProjectTasks';
@@ -7,15 +7,16 @@ import { ProjectTasks } from '../components/ProjectTasks';
 function ProjectState() {
   const { t } = useTranslation();
   const { query } = useWorkspace();
-  if (query.isPending) return <MgmtWorkspaceState state="pending" message={t('loadingProject')} />;
-  if (query.isError) return <MgmtWorkspaceState state="error" message={t('projectError')} />;
-  if (!query.data) return <MgmtWorkspaceState state="not-found" message={t('projectNotFound')} />;
+  if (query.isPending) return <WorkspaceState state="pending" message={t('loadingProject')} />;
+  if (query.isError) return <WorkspaceState state="error" message={t('projectError')} />;
+  if (!query.data) return <WorkspaceState state="not-found" message={t('projectNotFound')} />;
   return <><ProjectOverview /><ProjectTasks /></>;
 }
 
 export default function ProjectWorkspacePage({ id }: { id: string }) {
   const { t } = useTranslation();
-  return <MgmtProjectPage back={{ href: '/', label: t('backToDashboard') }}>
+  return <main id="main" tabIndex={-1}>
+    <a className="back-link" href="/">{t('backToDashboard')}</a>
     <ProjectWorkspaceProvider id={id}><ProjectState /></ProjectWorkspaceProvider>
-  </MgmtProjectPage>;
+  </main>;
 }

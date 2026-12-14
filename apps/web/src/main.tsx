@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import '@tverderesi/tessellate/styles/tooltip.css';
 import '@tverderesi/tessellate/styles/button.css';
-import '@tverderesi/tessellate/styles/mgmt.css';
+import './design_system/workspace-layout.css';
 import App from './app/App';
 import { initI18n } from './app/i18n';
 import './design_system/theme.css';

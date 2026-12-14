@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { MgmtTaskList } from '@tverderesi/tessellate/mgmt';
 import { useTranslation } from 'react-i18next';
 import { useWorkspace } from '../store';
+import { TaskList } from './TaskList';
 
 export function ProjectTasks() {
   const { t } = useTranslation();
@@ -15,7 +15,7 @@ export function ProjectTasks() {
     mutation.mutate({ type: 'add', id: crypto.randomUUID(), title }, { onSuccess: () => setTitle('') });
   }
 
-  return <MgmtTaskList
+  return <TaskList
     heading={t('tasks')}
     tasks={tasks.map((task) => ({ ...task, statusLabel: t(task.done ? 'taskDone' : 'taskOpen') }))}
     pending={mutation.isPending}

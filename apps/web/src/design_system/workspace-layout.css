@@ -1,0 +1,46 @@
+/* Mgmt.app-owned compositions. Semantic colors and artwork live in theme.css. */
+:where(.mgmt-ui) select, :where(.mgmt-ui) button { color: inherit; background: var(--card); border: 1px solid var(--border); padding: .35rem; border-radius: var(--radius); font: inherit; }
+:where(.mgmt-ui) main { max-width: 70rem; margin-inline: auto; padding: 1.5rem 1rem 3rem; }
+:where(.mgmt-ui) h1, :where(.mgmt-ui) h2, :where(.mgmt-ui) h3, :where(.mgmt-ui) p { margin-block: 0; }
+:where(.mgmt-ui) main > p { margin-block: .35rem 1.3rem; color: var(--muted-foreground); }
+:where(.mgmt-ui) .count { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+:where(.mgmt-ui) .skip { position: absolute; top: -5rem; left: 1rem; z-index: 1; padding: .5rem; border-radius: var(--radius); background: var(--action); color: var(--on-action); }
+:where(.mgmt-ui) .skip:focus { top: .5rem; }
+:where(.mgmt-ui) .masthead { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: .8rem max(1rem, calc((100% - 68rem) / 2)); border-bottom: 1px solid var(--border); }
+:where(.mgmt-ui) .settings { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .875rem; }
+:where(.mgmt-ui) .collection { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-block: 1rem; background: var(--card); color: var(--card-foreground); }
+:where(.mgmt-ui) .collection-header { display: flex; gap: .75rem; align-items: center; margin-bottom: .85rem; }
+:where(.mgmt-ui) .collection-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 14rem)); gap: .75rem; list-style: none; padding: 0; margin: 0; }
+:where(.mgmt-ui) .collection-items > li { min-width: 0; min-height: 5.5rem; padding: .85rem; border-radius: var(--radius); border: 1px solid var(--border); overflow-wrap: anywhere; }
+:where(.mgmt-ui) .collection-items h3 { font-size: 1rem; }
+:where(.mgmt-ui) .collection-items p { font-size: .875rem; color: var(--muted-foreground); }
+:where(.mgmt-ui) progress { display: block; width: 100%; margin-top: .65rem; accent-color: var(--action); }
+:where(.mgmt-ui) .wordmark { display: inline-flex; align-items: center; gap: .4rem; font-weight: 750; color: inherit; text-decoration: none; }
+:where(.mgmt-ui) .workspace-banner { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--mgmt-banner-art, none) right bottom / 220px repeat; }
+:where(.mgmt-ui) .workspace-banner > div { width: min(72%, 36rem); min-height: 9rem; display: grid; align-content: center; gap: .35rem; padding: 1.35rem; background: color-mix(in srgb, var(--background) 94%, transparent); }
+:where(.mgmt-ui) .workspace-banner h1 { line-height: 1.1; overflow-wrap: anywhere; }
+:where(.mgmt-ui) .workspace-banner p { color: var(--foreground); }
+:where(.mgmt-ui) .rose-action { display: inline-flex; align-items: center; justify-content: center; width: fit-content; min-height: 2.25rem; padding: .4rem .8rem; border: 1px solid var(--action); border-radius: calc(var(--radius) - 2px); background: var(--action); color: var(--on-action); font-size: .875rem; font-weight: 650; text-decoration: none; }
+:where(.mgmt-ui) .rose-action:hover:not(:disabled) { background: var(--action-hover); border-color: var(--action-hover); }
+:where(.mgmt-ui) .rose-action:disabled { opacity: .62; }
+:where(.mgmt-ui) .collection-items .rose-action { margin-top: .7rem; }
+:where(.mgmt-ui) .back-link { display: inline-block; margin-bottom: .75rem; color: inherit; text-underline-offset: .2em; }
+:where(.mgmt-ui) .project-overview { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+:where(.mgmt-ui) .project-overview > div:last-child { align-self: center; }
+:where(.mgmt-ui) progress { accent-color: var(--action); }
+:where(.mgmt-ui) .task-list { padding: 0; margin: .8rem 0 1.15rem; list-style: none; border: 1px solid var(--border); border-radius: var(--radius); }
+:where(.mgmt-ui) .task-list li { min-height: 3.5rem; padding: .75rem; display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; }
+:where(.mgmt-ui) .task-list li + li { border-top: 1px solid var(--border); }
+:where(.mgmt-ui) .task-list label { display: flex; align-items: center; gap: .6rem; overflow-wrap: anywhere; }
+:where(.mgmt-ui) .task-list input { flex: none; inline-size: 1.1rem; block-size: 1.1rem; margin: 0; accent-color: var(--action); }
+:where(.mgmt-ui) .task-list input:checked + span { text-decoration: line-through; }
+:where(.mgmt-ui) .status-badge { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid currentColor; padding: .125rem .55rem; font-size: .75rem; font-weight: 600; }
+:where(.mgmt-ui) .status-badge[data-status='complete'] { color: var(--status-complete); background: var(--status-surface); }
+:where(.mgmt-ui) .task-form { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
+:where(.mgmt-ui) .task-form label { display: grid; flex: 1 1 12rem; gap: .25rem; }
+:where(.mgmt-ui) .task-form input { min-width: 0; min-height: 2.25rem; padding: .4rem .65rem; border: 1px solid var(--input); border-radius: calc(var(--radius) - 2px); background: var(--background); color: inherit; font: inherit; }
+:where(.mgmt-ui) .local-note { margin-top: .75rem; font-size: .875rem; color: var(--muted-foreground); }
+@media (max-width: 560px) {
+  :where(.mgmt-ui) .workspace-banner > div { padding: 1rem; width: 76%; }
+  :where(.mgmt-ui) .collection-items { grid-template-columns: minmax(0, 1fr); }
+}
