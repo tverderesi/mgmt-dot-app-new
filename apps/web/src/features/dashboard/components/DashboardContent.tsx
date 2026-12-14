@@ -12,7 +12,7 @@ export function DashboardContent() {
   return (
     <>
       <Collection title={t('projects')} count={projects.length} empty={t('emptyProjects')}>
-        {projects.map((project) => <li key={project.id}><h3>{project.name}</h3><p>{clientNames.get(project.clientId)}</p><progress aria-label={t('progress', { name: project.name })} value={project.progress} max={100} /></li>)}
+        {projects.map((project) => <li key={project.id}><h3>{project.name}</h3><p>{clientNames.get(project.clientId)}</p><a className="rose-action" href={`/?project=${encodeURIComponent(project.id)}`} aria-label={t('openNamedProject', { name: project.name })}>{t('openProject')}</a></li>)}
       </Collection>
       <Collection title={t('clients')} count={clients.length} empty={t('emptyClients')}>
         {clients.map((client) => <li key={client.id}><h3>{client.name}</h3></li>)}

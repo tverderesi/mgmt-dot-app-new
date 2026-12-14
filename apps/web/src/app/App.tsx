@@ -2,9 +2,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { modes, useAppearance } from '../design_system/use-appearance';
 import DashboardPage from '../features/dashboard/pages/DashboardPage';
+import ProjectWorkspacePage from '../features/project_workspace/pages/ProjectWorkspacePage';
 import { languages } from './i18n';
 
 const query = new QueryClient();
+const projectId = new URLSearchParams(window.location.search).get('project');
 const languageNames = { en: 'English', 'pt-BR': 'Português (Brasil)', es: 'Español' };
 
 export default function App() {
@@ -14,7 +16,7 @@ export default function App() {
     <QueryClientProvider client={query}>
       <a className="skip" href="#main">{t('skip')}</a>
       <header className="masthead">
-        <strong>mgmt.app</strong>
+        <a className="wordmark" href="/"><img src="/logo.svg" alt="" width="26" height="26" />mgmt.app</a>
         <div className="settings">
           <label>{t('language')} <select onChange={(event) => void i18n.changeLanguage(event.currentTarget.value)} value={i18n.resolvedLanguage}>
             {languages.map((locale) => <option key={locale} value={locale} lang={locale}>{languageNames[locale]}</option>)}
@@ -24,7 +26,7 @@ export default function App() {
           </select></label>
         </div>
       </header>
-      <DashboardPage />
+      {projectId === null ? <DashboardPage /> : <ProjectWorkspacePage id={projectId} />}
     </QueryClientProvider>
   );
 }

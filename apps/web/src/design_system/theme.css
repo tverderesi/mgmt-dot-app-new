@@ -44,3 +44,26 @@
     --ring: 24 5.7% 82.9%;
   }
 }
+
+/* Original rosé-gold scale, from the archived Tailwind theme. */
+:root {
+  --rose-100: #ffe2de;
+  --rose-200: #ffc5be;
+  --rose-300: #ffa99d;
+  --rose-400: #ff8c7d;
+  --rose-500: #ff6f5c;
+  --rose-600: #cc594a;
+  --rose-700: #994337;
+  --rose-800: #662c25;
+  --rose-900: #331612;
+  --rose-950: #1a0809;
+  --rose-action: var(--rose-500);
+  --rose-action-hover: var(--rose-400);
+  --rose-ink: #1a0809;
+  --task-done: #237541;
+}
+:root.dark {
+  --rose-action: var(--rose-600);
+  --rose-action-hover: var(--rose-500);
+  --task-done: #86d89f;
+}

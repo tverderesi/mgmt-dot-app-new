@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const client = z.object({ id: z.string().min(1), name: z.string().min(1) });
-const project = client.extend({ clientId: z.string().min(1), progress: z.number().int().min(0).max(100) });
+const project = client.extend({ clientId: z.string().min(1) });
 
 export const dashboardSchema = z.object({ clients: z.array(client), projects: z.array(project) }).refine(
   ({ clients, projects }) => {
