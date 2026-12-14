@@ -1,33 +1,34 @@
 import { useTranslation } from 'react-i18next';
-import { Collection } from '../../../design_system/Collection';
-import { Tooltip } from '@tverderesi/shared-ds/tooltip';
+import { MgmtCollection, MgmtCollectionCard, MgmtWorkspaceState } from '@tverderesi/shared-ds/mgmt';
 import { useDashboard } from '../store';
 
 export function DashboardContent() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const query = useDashboard();
-  if (query.isPending) return <p role="status">{t('loading')}</p>;
-  if (query.isError) return <div role="alert"><p>{t('error')}</p><button type="button" disabled={query.isFetching} onClick={() => void query.refetch()}>{t('retry')}</button></div>;
+  if (query.isPending) return <MgmtWorkspaceState state="pending" message={t('loading')} />;
+  if (query.isError) return <MgmtWorkspaceState state="error" message={t('error')}
+    retry={{ disabled: query.isFetching, label: t('retry'), onClick: () => void query.refetch() }} />;
   const { projects, clients } = query.data;
   const clientNames = new Map(clients.map(({ id, name }) => [id, name]));
   return (
     <>
-      <Collection title={t('projects')} count={projects.length} empty={t('emptyProjects')}>
+      <MgmtCollection title={t('projects')} count={projects.length}
+        countLabel={projects.length.toLocaleString(i18n.language)} empty={t('emptyProjects')}>
         {projects.map((project) => (
-          <li key={project.id}>
-            <h3>{project.name}</h3>
-            <p>{clientNames.get(project.clientId)}</p>
-            <Tooltip title={t('projectTooltipTitle')} body={t('projectTooltipBody')}>
-              <a className="rose-action" href={`/?project=${encodeURIComponent(project.id)}`} aria-label={t('openNamedProject', { name: project.name })}>
-                {t('openProject')}
-              </a>
-            </Tooltip>
-          </li>
+          <MgmtCollectionCard key={project.id} title={project.name} subtitle={clientNames.get(project.clientId)}
+            action={{
+              href: `/?project=${encodeURIComponent(project.id)}`,
+              label: t('openProject'),
+              accessibleLabel: t('openNamedProject', { name: project.name }),
+              tooltip: { title: t('projectTooltipTitle'), body: t('projectTooltipBody') },
+            }}
+          />
         ))}
-      </Collection>
-      <Collection title={t('clients')} count={clients.length} empty={t('emptyClients')}>
-        {clients.map((client) => <li key={client.id}><h3>{client.name}</h3></li>)}
-      </Collection>
+      </MgmtCollection>
+      <MgmtCollection title={t('clients')} count={clients.length}
+        countLabel={clients.length.toLocaleString(i18n.language)} empty={t('emptyClients')}>
+        {clients.map((client) => <MgmtCollectionCard key={client.id} title={client.name} />)}
+      </MgmtCollection>
     </>
   );
 }

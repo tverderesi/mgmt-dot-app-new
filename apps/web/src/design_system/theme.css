@@ -8,6 +8,7 @@
   --brand-sand: #dad2bc;
   --brand-charcoal: #252323;
 
+  --mgmt-banner-art: url('/pattern.svg');
   --radius: .5rem;
   --background: color-mix(in srgb, var(--brand-sand) 14%, white);
   --foreground: var(--brand-charcoal);

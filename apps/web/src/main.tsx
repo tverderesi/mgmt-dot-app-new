@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import '@tverderesi/shared-ds/styles/tooltip.css';
 import '@tverderesi/shared-ds/styles/button.css';
+import '@tverderesi/shared-ds/styles/mgmt.css';
 import App from './app/App';
 import { initI18n } from './app/i18n';
 import './design_system/theme.css';
