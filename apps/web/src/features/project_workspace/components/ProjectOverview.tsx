@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Progress } from '@tverderesi/tessellate/progress';
 import { useTranslation } from 'react-i18next';
 import { WorkspaceBanner } from '../../../design_system/components/WorkspaceLayout';
 import { useWorkspace } from '../store';
@@ -19,7 +20,7 @@ export function ProjectOverview() {
       <div><h2 id={headingId}>{t('overview')}</h2><p>{description}</p></div>
       <div>
         <p>{progressLabel}</p>
-        <progress aria-label={t('progress', { name })} value={progress.percent} max={100} />
+        <Progress aria-label={t('progress', { name })} value={progress.percent} max={100} />
       </div>
     </section>
   </>;
