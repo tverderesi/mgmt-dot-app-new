@@ -24,3 +24,8 @@ jobs:
         run: npx --yes npm@10.4.0 ci --ignore-scripts --no-audit --no-fund
       - name: Verify configurations against consumer fixtures
         run: node --test tests/shared-configs/configs.test.mts
+      - name: Build and test dashboard
+        run: |
+          npm run lint --workspace @repo/web
+          npm run test --workspace @repo/web
+          npm run build --workspace @repo/web
