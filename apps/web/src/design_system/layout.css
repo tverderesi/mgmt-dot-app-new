@@ -1,0 +1,21 @@
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: hsl(var(--foreground)); background: hsl(var(--background)); }
+:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+.skip { position: absolute; top: -5rem; left: 1rem; z-index: 1; padding: .5rem; border-radius: var(--radius); background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.skip:focus { top: .5rem; }
+.masthead { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: .8rem max(1rem, calc((100% - 68rem) / 2)); border-bottom: 1px solid hsl(var(--border)); }
+.settings { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .875rem; }
+select, button { color: inherit; background: hsl(var(--card)); border: 1px solid hsl(var(--border)); padding: .35rem; border-radius: var(--radius); font: inherit; }
+main { max-width: 70rem; margin-inline: auto; padding: 1.5rem 1rem 3rem; }
+h1, h2, h3, p { margin-block: 0; }
+main > p { margin-block: .35rem 1.3rem; color: hsl(var(--muted-foreground)); }
+.collection { border: 1px solid hsl(var(--border)); border-radius: var(--radius); padding: 1.25rem; margin-block: 1rem; background: hsl(var(--card)); color: hsl(var(--card-foreground)); }
+.collection-header { display: flex; gap: .75rem; align-items: center; margin-bottom: .85rem; }
+.count { color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.collection-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 14rem)); gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.collection-items > li { min-width: 0; min-height: 5.5rem; padding: .85rem; border-radius: var(--radius); border: 1px solid hsl(var(--border)); overflow-wrap: anywhere; }
+.collection-items h3 { font-size: 1rem; }
+.collection-items p { font-size: .875rem; color: hsl(var(--muted-foreground)); }
+progress { display: block; width: 100%; margin-top: .65rem; accent-color: hsl(var(--primary)); }

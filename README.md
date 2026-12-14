@@ -99,3 +99,9 @@ The repository will contain a [Task List](https://github.com/tverderesi/mgmt-dot
 ### Contributing
 
 Feel free to contribute to the project by opening an issue.
+
+## Run the sample dashboard
+
+With Node 24 and npm 10.4.0, run `npm ci` and
+`npm run dev --workspace @repo/web`. The dashboard is read-only and uses
+fictional projects and clients, not an account or backend.

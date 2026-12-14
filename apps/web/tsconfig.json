@@ -1,0 +1,1 @@
+{"extends":"../../packages/typescript-config/base.json","compilerOptions":{"jsx":"react-jsx","module":"ESNext","moduleResolution":"Bundler","lib":["ES2022","DOM"],"noEmit":true,"types":["node","vite/client"]},"include":["src"]}
