@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { MgmtTaskList } from '@tverderesi/trellis/mgmt';
+import { MgmtTaskList } from '@tverderesi/tessellate/mgmt';
 import { useTranslation } from 'react-i18next';
 import { useWorkspace } from '../store';
 
