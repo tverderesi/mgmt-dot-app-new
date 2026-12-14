@@ -2,7 +2,7 @@
 
 The reboot is a single-user project manager for organizing clients, projects
 and tasks. This repository currently ships shared ESLint/TypeScript packages
-and their CI, plus a fixture-only dashboard. There is no running GraphQL server. The archived
+and their CI, plus a fixture-only dashboard and project workspace. There is no running GraphQL server. The archived
 [original application](https://github.com/tverderesi/project-mgmt-app/tree/552fc6d5ffb37550403ecf213feffcdc4e568270)
 is the behavior and design reference, not a deployment target.
 [Task List #1](https://github.com/tverderesi/mgmt-dot-app-new/issues/1) tracks the project.
@@ -33,7 +33,10 @@ is the behavior and design reference, not a deployment target.
 | Core productivity | Search/filter, project details, edit tasks and clients, and useful archive/empty states; evaluate Panelo table and details primitives here. | Sorting/filtering, keyboard focus and recovery after failure; preserved theme and three-language checks; no accidental destructive action. |
 | Real-account readiness | Verified sign-in and private single-user workspace, with clear legacy-data decision. | Disposable identity and storage rehearsal, denied paths, backup/rollback. Actual account/data access or production rollout needs separate approval. |
 
-The [dashboard foundation](apps/web/src/features/dashboard/README.md) ports the original palette
-and project/client collections. Keep the full milestone open until baseline visual
-comparison and all screen states are verified. Next, wire an isolated GraphQL
-client → project → task workflow, with no legacy or production data.
+The [dashboard](apps/web/src/features/dashboard/README.md) and
+[project workspace](apps/web/src/features/project_workspace/README.md) restore the
+original pattern, logo, rosé-gold palette, project/client collections and a
+local task checklist. The archived components are the visual reference; port
+standalone presentation where possible before replacing its old data wiring.
+Keep the full milestones open: further archived screens, visual parity, and
+isolated GraphQL persistence still need verification.
