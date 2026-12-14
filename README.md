@@ -6,9 +6,11 @@ mgmt.app is a simplified project manager aimed at project and task management fo
 
 The first version was developed as a tutorial to better understand the MERN+GraphQL stack. It was actually the first project I have developed in that stack, using the monorepo approach. It had no project management whatsoever. The back-end has gone through three refactorings. The front-end had even more refactorings, five. I got lost in it. The project was a mess. So I had decided to start with a clean slate, using feature planning and issue tracking from the get go, this way I'll be able to complete the project without losing my sanity.
 
+See the [current roadmap](ROADMAP.md) for the verified implementation state and the next feature slices. The architecture descriptions below are historical or planned, not evidence that the reboot ships those apps today.
+
 ## Project Structure
 
-### Current
+### Original architecture (reference)
 
 The current repository uses [turborepo](https://turbo.build/) as its build system. The project is divided into two apps:
 
@@ -17,7 +19,7 @@ The current repository uses [turborepo](https://turbo.build/) as its build syste
 
 ### Proposed
 
-Since the [Current Structure](#current) condenses too much logic into each app, the idea is to break those into packages, ensuring re-usability and maintainability. If this proposition works, the made packages can be further developed into npm packages that can be imported and reused into current and future projects. Testing will be implemented in each package and app. The proposed Structure will be as it follows:
+Since the [Original architecture](#original-architecture-reference) condenses too much logic into each app, the idea is to break those into packages, ensuring re-usability and maintainability. If this proposition works, the made packages can be further developed into npm packages that can be imported and reused into current and future projects. Testing will be implemented in each package and app. The proposed Structure will be as it follows:
 
 #### Packages
 
