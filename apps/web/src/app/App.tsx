@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { TooltipProvider } from '../design_system/Tooltip';
+import { TooltipProvider } from '@tverderesi/shared-ds/tooltip';
 import { modes, useAppearance } from '../design_system/use-appearance';
 import DashboardPage from '../features/dashboard/pages/DashboardPage';
 import ProjectWorkspacePage from '../features/project_workspace/pages/ProjectWorkspacePage';

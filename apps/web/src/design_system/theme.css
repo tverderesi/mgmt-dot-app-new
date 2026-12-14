@@ -1,69 +1,61 @@
-@layer tokens {
+/*
+ * The original Burle Marx-inspired pattern.svg is the brand color source.
+ * Components consume semantic roles; raw anchors live here.
+ */
 :root {
-    --background: 0 0% 100%;
-    --foreground: 20 14.3% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 20 14.3% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 14.3% 4.1%;
-    --primary: 24 9.8% 10%;
-    --primary-foreground: 60 9.1% 97.8%;
-    --secondary: 60 4.8% 95.9%;
-    --secondary-foreground: 24 9.8% 10%;
-    --muted: 60 4.8% 95.9%;
-    --muted-foreground: 25 5.3% 44.7%;
-    --accent: 60 4.8% 95.9%;
-    --accent-foreground: 24 9.8% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 20 5.9% 90%;
-    --input: 20 5.9% 90%;
-    --ring: 20 14.3% 4.1%;
-    --radius: 0.5rem;
-  }
+  --brand-coral: #ff6f5c;
+  --brand-slate: #70798c;
+  --brand-sand: #dad2bc;
+  --brand-charcoal: #252323;
 
-  .dark {
-    --background: 20 14.3% 4.1%;
-    --foreground: 60 9.1% 97.8%;
-    --card: 20 14.3% 4.1%;
-    --card-foreground: 60 9.1% 97.8%;
-    --popover: 20 14.3% 4.1%;
-    --popover-foreground: 60 9.1% 97.8%;
-    --primary: 60 9.1% 97.8%;
-    --primary-foreground: 24 9.8% 10%;
-    --secondary: 12 6.5% 15.1%;
-    --secondary-foreground: 60 9.1% 97.8%;
-    --muted: 12 6.5% 15.1%;
-    --muted-foreground: 24 5.4% 63.9%;
-    --accent: 12 6.5% 15.1%;
-    --accent-foreground: 60 9.1% 97.8%;
-    --destructive: 0 62.8% 40%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 12 6.5% 15.1%;
-    --input: 12 6.5% 15.1%;
-    --ring: 24 5.7% 82.9%;
-  }
+  --radius: .5rem;
+  --background: color-mix(in srgb, var(--brand-sand) 14%, white);
+  --foreground: var(--brand-charcoal);
+  --card: color-mix(in srgb, var(--brand-sand) 4%, white);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --muted-foreground: color-mix(in srgb, var(--brand-charcoal) 65%, var(--brand-slate));
+  --border: color-mix(in srgb, var(--brand-slate) 21%, var(--background));
+  --input: color-mix(in srgb, var(--brand-slate) 79%, var(--brand-charcoal));
+  --ring: color-mix(in srgb, var(--brand-slate) 74%, var(--brand-charcoal));
+  --action: var(--brand-coral);
+  --action-hover: color-mix(in srgb, var(--brand-coral) 80%, white);
+  --on-action: color-mix(in srgb, var(--brand-charcoal) 65%, black);
+  --status-complete: color-mix(in srgb, var(--brand-slate) 56%, var(--brand-charcoal));
+  --status-surface: color-mix(in srgb, var(--brand-slate) 14%, var(--card));
+  --shadow: color-mix(in srgb, var(--brand-charcoal) 23%, transparent);
+  --ds-tooltip-background: var(--popover);
+  --ds-tooltip-foreground: var(--popover-foreground);
+  --ds-tooltip-border: var(--action);
+  --ds-tooltip-arrow: var(--action);
+  --ds-tooltip-radius: calc(var(--radius) - 2px);
+  --ds-tooltip-shadow: 0 5px 16px var(--shadow);
+  --ds-button-background: var(--action);
+  --ds-button-foreground: var(--on-action);
+  --ds-button-border: var(--action);
+  --ds-button-hover: var(--action-hover);
+  --ds-button-hover-foreground: var(--on-action);
+  --ds-button-secondary-background: var(--card);
+  --ds-button-secondary-foreground: var(--foreground);
+  --ds-button-secondary-border: var(--input);
+  --ds-button-secondary-hover: var(--status-surface);
+  --ds-button-secondary-hover-foreground: var(--foreground);
+  --ds-button-focus: var(--ring);
+  --ds-button-radius: calc(var(--radius) - 2px);
 }
 
-/* Original rosé-gold scale, from the archived Tailwind theme. */
-:root {
-  --rose-100: #ffe2de;
-  --rose-200: #ffc5be;
-  --rose-300: #ffa99d;
-  --rose-400: #ff8c7d;
-  --rose-500: #ff6f5c;
-  --rose-600: #cc594a;
-  --rose-700: #994337;
-  --rose-800: #662c25;
-  --rose-900: #331612;
-  --rose-950: #1a0809;
-  --rose-action: var(--rose-500);
-  --rose-action-hover: var(--rose-400);
-  --rose-ink: #1a0809;
-  --task-done: #237541;
-}
 :root.dark {
-  --rose-action: var(--rose-600);
-  --rose-action-hover: var(--rose-500);
-  --task-done: #86d89f;
+  --background: color-mix(in srgb, var(--brand-charcoal) 42%, black);
+  --foreground: color-mix(in srgb, var(--brand-sand) 24%, white);
+  --card: color-mix(in srgb, var(--brand-charcoal) 60%, black);
+  --popover: color-mix(in srgb, var(--brand-charcoal) 78%, black);
+  --muted-foreground: color-mix(in srgb, var(--brand-sand) 66%, var(--brand-slate));
+  --border: color-mix(in srgb, var(--brand-slate) 31%, var(--brand-charcoal));
+  --input: var(--brand-slate);
+  --ring: color-mix(in srgb, var(--brand-slate) 61%, var(--brand-sand));
+  --action: color-mix(in srgb, var(--brand-coral) 84%, black);
+  --action-hover: var(--brand-coral);
+  --status-complete: color-mix(in srgb, var(--brand-slate) 53%, var(--brand-sand));
+  --status-surface: color-mix(in srgb, var(--brand-slate) 25%, var(--brand-charcoal));
 }

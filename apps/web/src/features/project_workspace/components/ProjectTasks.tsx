@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Button } from '@tverderesi/shared-ds/button';
 import { useTranslation } from 'react-i18next';
 import { StatusBadge } from '../../../design_system/StatusBadge';
 import { useWorkspace } from '../store';
@@ -28,7 +29,7 @@ export function ProjectTasks() {
     </ul>
     <form className="task-form" onSubmit={addTask}>
       <label>{t('taskName')}<input value={title} required maxLength={120} onChange={(event) => setTitle(event.currentTarget.value)} /></label>
-      <button className="rose-action" disabled={mutation.isPending || !title.trim() || tasks.length >= 100}>{t('addTask')}</button>
+      <Button type="submit" disabled={mutation.isPending || !title.trim() || tasks.length >= 100}>{t('addTask')}</Button>
     </form>
     {tasks.length >= 100 && <p>{t('taskLimit')}</p>}
     {mutation.isError && <p role="alert">{t('taskSaveError')}</p>}

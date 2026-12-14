@@ -1,13 +1,28 @@
 # mgmt.app design system
 
-Keep the original stone and rosé-gold theme here, outside features. Use the existing
-pattern, type and spacing before adding component-specific overrides. Feature
-components provide their own copy, data and actions; shared components never fetch.
+Base the design system on the four flat fills from the original Burle Marx-inspired
+`public/pattern.svg`. Keep the artwork unchanged. Components consume semantic roles
+from `theme.css`, never a feature-local brand hex or raw anchor.
+
+| Brand anchor | Exact SVG fill | Main roles |
+| --- | --- | --- |
+| Coral | `#ff6f5c` | Primary actions and progress |
+| Slate blue | `#70798c` | Focus, borders, and outlined status cues |
+| Sand | `#dad2bc` | Light surfaces and warm dark-mode text |
+| Charcoal | `#252323` | Text, dark surfaces, and shadows |
+
+Light and dark use tints or shades of the same four colors for legibility.
+Status labels remain visible; color is never the only signal. Keep feature
+data, copy and actions out of shared components.
 
 ## Tooltip
 
-The shared tooltip is a small app-level API over Radix, the same primitive as
-the [shadcn/ui tooltip](https://ui.shadcn.com/docs/components/radix/tooltip).
+The app consumes Button and Tooltip from [shared_ds](https://github.com/tverderesi/shared_ds).
+The pinned npm tarball in `apps/web/vendor` works with frozen installs while no
+registry release is available. Only neutral component CSS is imported; this app
+sets the `--ds-*` theme contract from its four brand anchors.
+The shared tooltip wraps Radix, the same primitive as the
+[shadcn/ui tooltip](https://ui.shadcn.com/docs/components/radix/tooltip).
 `TooltipProvider` is mounted once by the app. Use a single focusable child that
 forwards its ref and props. Optional `side` defaults to `top` and can flip at
 viewport edges.
