@@ -49,3 +49,19 @@ progress { accent-color: var(--rose-action); }
   .workspace-banner > div { padding: 1rem; width: 76%; }
   .collection-items { grid-template-columns: minmax(0, 1fr); }
 }
+
+.design-tooltip {
+  z-index: 10;
+  display: grid;
+  gap: .25rem;
+  max-width: min(16rem, var(--radix-tooltip-content-available-width));
+  padding: .55rem .7rem;
+  border: 1px solid var(--rose-action);
+  border-radius: calc(var(--radius) - 2px);
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  box-shadow: 0 5px 16px rgb(0 0 0 / .18);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.design-tooltip-arrow { fill: var(--rose-action); }
