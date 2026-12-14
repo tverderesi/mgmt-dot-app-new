@@ -2,6 +2,7 @@ import { useId, type FormEventHandler, type ReactNode } from 'react';
 import { Button } from '@tverderesi/tessellate/button';
 import { Checkbox } from '@tverderesi/tessellate/checkbox';
 import { Field } from '@tverderesi/tessellate/field';
+import { Input } from '@tverderesi/tessellate/input';
 
 function StatusBadge({ complete, children }: { complete: boolean; children: ReactNode }) {
   return <span className="status-badge" data-status={complete ? 'complete' : 'open'}>{children}</span>;
@@ -32,7 +33,7 @@ export function TaskList({ heading, tasks, pending, onTaskToggle, form, limitMes
     </ul>
     <form className="task-form" onSubmit={form.onSubmit}>
       <Field className="task-name-field" label={form.inputLabel}
-        renderControl={(props) => <input {...props} value={form.value} required maxLength={form.maxLength}
+        renderControl={(props) => <Input {...props} value={form.value} required maxLength={form.maxLength}
           onChange={(event) => form.onChange(event.currentTarget.value)} />} />
       <Button type="submit" disabled={form.disabled}>{form.submitLabel}</Button>
     </form>
