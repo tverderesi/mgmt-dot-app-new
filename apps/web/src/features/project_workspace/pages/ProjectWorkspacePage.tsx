@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { MgmtProjectPage, MgmtWorkspaceState } from '@tverderesi/trellis/mgmt';
+import { MgmtProjectPage, MgmtWorkspaceState } from '@tverderesi/tessellate/mgmt';
 import { ProjectWorkspaceProvider, useWorkspace } from '../store';
 import { ProjectOverview } from '../components/ProjectOverview';
 import { ProjectTasks } from '../components/ProjectTasks';

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { MgmtDashboardPage } from '@tverderesi/trellis/mgmt';
+import { MgmtDashboardPage } from '@tverderesi/tessellate/mgmt';
 import { DashboardContent } from '../components/DashboardContent';
 import { DashboardProvider } from '../store';
 

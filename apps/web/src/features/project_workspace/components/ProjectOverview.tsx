@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { MgmtProjectOverview } from '@tverderesi/trellis/mgmt';
+import { MgmtProjectOverview } from '@tverderesi/tessellate/mgmt';
 import { useWorkspace } from '../store';
 
 export function ProjectOverview() {

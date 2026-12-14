@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { MgmtCollection, MgmtCollectionCard, MgmtWorkspaceState } from '@tverderesi/trellis/mgmt';
+import { MgmtCollection, MgmtCollectionCard, MgmtWorkspaceState } from '@tverderesi/tessellate/mgmt';
 import { useDashboard } from '../store';
 
 export function DashboardContent() {
