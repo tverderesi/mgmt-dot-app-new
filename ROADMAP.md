@@ -41,3 +41,8 @@ editing are still open. The archived components are the visual reference; port
 standalone presentation where possible before replacing its old data wiring.
 Keep the full milestones open: further archived screens, visual parity, and
 isolated GraphQL persistence still need verification.
+
+An [isolated GraphQL task fixture](packages/task-graphql-fixture/README.md) now
+verifies add, check/uncheck, reread, owner denial and stale writes. The browser
+still uses its local store. An HTTP/client integration and durable persistence
+are still open.
