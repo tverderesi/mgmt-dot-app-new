@@ -29,3 +29,7 @@ jobs:
           npm run lint --workspace @repo/web
           npm run test --workspace @repo/web
           npm run build --workspace @repo/web
+      - name: Verify isolated GraphQL task contract
+        run: |
+          npm run typecheck --workspace @repo/task-graphql-fixture
+          npm run test --workspace @repo/task-graphql-fixture
