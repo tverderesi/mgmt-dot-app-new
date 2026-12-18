@@ -31,3 +31,25 @@ keeps the draft and the original task visible for retry.
 The validated `rename` change preserves the task ID, status, position and
 derived project progress. This writes only to the same browser-local sample
 project. It does not add a server or sync capability.
+
+## Rehearse the workspace against GraphQL
+
+Run `npm exec --workspace @repo/web -- vite --mode graphql-fixture --config vite.graphql-fixture.config.mjs`
+and open `http://127.0.0.1:5173/?project=website`. The standard development
+command and production build still use browser-local state. This opt-in,
+loopback-only server uses a fictional actor fixed by the server. The second
+sample project is deliberately owned by a different fixture actor.
+
+| Entry | State owner | Invariant | Observable result |
+| --- | --- | --- | --- |
+| Project workspace → add, rename, or complete → reload | Revisioned GraphQL checklist, in memory until server stops | Use the displayed revision; no optimistic change or automatic mutation replay | A new browser context sees the saved edit; no task localStorage writes |
+| Stale write → refresh checklist → decide whether to retry | Query cache holds the last accepted revision; editor retains unsaved text | Stale write changes nothing; refresh alone cannot send another write | Other client's edit becomes visible, and a draft can be submitted explicitly |
+| Open another owner's sample | Checklist use case | Client can't supply the actor | Same not-found state as an unknown project |
+
+This does not test durable persistence, production authentication, or recovery
+after a successful commit whose HTTP response is lost. Check the latest
+checklist before repeating a write with an unknown result.
+
+With Python Playwright and Chromium installed, run
+`python tests/browser/graph_ql_rehearsal.py` from the workspace root against a
+fresh rehearsal server. The script uses only loopback and fictional data.

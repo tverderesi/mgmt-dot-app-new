@@ -1,9 +1,7 @@
 # Sample task GraphQL contract
 
 This private workspace is an executable fixture for the archived app's project
-checklist. CI uses fictional owners, projects and tasks. Nothing listens on a
-port, the web app still uses its browser-local store, and this package does not
-read environment variables or connect to a database or identity provider.
+checklist. CI uses fictional owners, projects and tasks. Package tests run without a port. The [optional browser rehearsal](../../apps/web/src/features/project_workspace/README.md) uses a separate loopback Vite configuration. The production web app still uses browser-local storage. This package does not connect to a database or identity provider.
 
 | Entry point | State owner | Invariant | Observable outcome |
 | --- | --- | --- | --- |
@@ -18,7 +16,7 @@ before replacing the fixture snapshot.
 
 | State | Event | Effect |
 | --- | --- | --- |
-| Checklist at revision N | Owner adds a unique task or changes completion, with revision N | Commit once at N+1 |
+| Checklist at revision N | Owner adds a unique task, renames it, or changes completion, with revision N | Commit once at N+1 |
 | Checklist at revision N | Owner submits its already-saved completion state at N | Return current checklist without a write |
 | Checklist at any revision | Missing actor, missing/foreign project, invalid input, stale revision or duplicate task ID | Stable GraphQL error; no change |
 | Result unknown | Reread with the same verified actor | Check the task ID and revision before deciding whether a retry is needed; never replay automatically |
@@ -27,8 +25,7 @@ before replacing the fixture snapshot.
 cross-owner denial including matching task IDs, fresh reads after writes,
 competing writes, and retry after an injected storage failure. “Fresh read”
 means a new GraphQL request against the same in-memory fixture, not persistence
-across process restarts. An actual HTTP boundary, durable storage, and browser
-integration are separate roadmap steps.
+across process restarts. The browser rehearsal exercises an HTTP boundary against the same fixture. Durable storage and a deployed service remain separate roadmap steps.
 
 ```sh
 npm run typecheck --workspace @repo/task-graphql-fixture

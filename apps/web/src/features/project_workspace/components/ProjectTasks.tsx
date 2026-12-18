@@ -6,7 +6,7 @@ import { TaskList } from './TaskList';
 
 export function ProjectTasks() {
   const { t } = useTranslation();
-  const { query, mutation } = useWorkspace();
+  const { query, mutation, fixture, needsRefresh, refresh } = useWorkspace();
   const [title, setTitle] = useState('');
   const [editing, setEditing] = useState<{ id: string; original: string; draft: string } | null>(null);
   const returnFocus = useRef<HTMLButtonElement | null>(null);
@@ -37,7 +37,7 @@ export function ProjectTasks() {
     setEditing(null);
   }
   const parsedDraft = taskTitleSchema.safeParse(editing?.draft);
-  const canRename = Boolean(editing && parsedDraft.success && parsedDraft.data !== editing.original && !mutation.isPending);
+  const canRename = Boolean(editing && parsedDraft.success && parsedDraft.data !== editing.original && !mutation.isPending && !needsRefresh);
 
   function renameTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,7 +48,7 @@ export function ProjectTasks() {
   return <TaskList
     heading={t('tasks')}
     tasks={tasks.map((task) => ({ ...task, statusLabel: t(task.done ? 'taskDone' : 'taskOpen') }))}
-    pending={mutation.isPending}
+    pending={mutation.isPending || needsRefresh}
     editLabel={t('taskRename')}
     onStartRename={startRename}
     editor={editing ? {
@@ -58,7 +58,7 @@ export function ProjectTasks() {
       saveLabel: t('saveTask'),
       cancelLabel: t('cancel'),
       canRename,
-      error: mutation.isError ? t('taskSaveError') : undefined,
+      error: mutation.isError && !needsRefresh ? t('taskSaveError') : undefined,
       onChange: (draft) => setEditing((current) => current ? { ...current, draft } : current),
       onSubmit: renameTask,
       onCancel: cancelRename,
@@ -69,12 +69,13 @@ export function ProjectTasks() {
       inputLabel: t('taskName'),
       submitLabel: t('addTask'),
       maxLength: TASK_TITLE_LIMIT,
-      disabled: Boolean(editing) || mutation.isPending || !title.trim() || tasks.length >= 100,
+      disabled: Boolean(editing) || needsRefresh || mutation.isPending || !title.trim() || tasks.length >= 100,
       onChange: setTitle,
       onSubmit: addTask,
     }}
     limitMessage={tasks.length >= 100 ? t('taskLimit') : undefined}
     error={!editing && mutation.isError ? t('taskSaveError') : undefined}
-    note={t('sampleLocal')}
+    conflict={needsRefresh ? { message: t(query.isError ? 'projectError' : 'taskConflict'), pending: query.isFetching, label: t('taskRefresh'), onRefresh: () => void refresh() } : undefined}
+    note={t(fixture ? 'sampleGraphql' : 'sampleLocal')}
   />;
 }

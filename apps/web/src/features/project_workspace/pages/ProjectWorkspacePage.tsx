@@ -8,7 +8,7 @@ function ProjectState() {
   const { t } = useTranslation();
   const { query } = useWorkspace();
   if (query.isPending) return <WorkspaceState state="pending" message={t('loadingProject')} />;
-  if (query.isError) return <WorkspaceState state="error" message={t('projectError')} />;
+  if (query.isError && !query.data) return <WorkspaceState state="error" message={t('projectError')} />;
   if (!query.data) return <WorkspaceState state="not-found" message={t('projectNotFound')} />;
   return <><ProjectOverview /><ProjectTasks /></>;
 }

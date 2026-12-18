@@ -2,7 +2,7 @@
 
 The reboot is a single-user project manager for organizing clients, projects
 and tasks. This repository currently ships shared ESLint/TypeScript packages
-and their CI, plus a fixture-only dashboard and project workspace. There is no running GraphQL server. The archived
+and their CI, plus a fixture-only dashboard and project workspace. There is no deployed GraphQL server. The archived
 [original application](https://github.com/tverderesi/project-mgmt-app/tree/552fc6d5ffb37550403ecf213feffcdc4e568270)
 is the behavior and design reference, not a deployment target.
 [Task List #1](https://github.com/tverderesi/mgmt-dot-app-new/issues/1) tracks the project.
@@ -44,5 +44,6 @@ isolated GraphQL persistence still need verification.
 
 An [isolated GraphQL task fixture](packages/task-graphql-fixture/README.md) now
 verifies add, check/uncheck, reread, owner denial and stale writes. The browser
-still uses its local store. An HTTP/client integration and durable persistence
-are still open.
+still uses its local store in production. An opt-in loopback rehearsal runs
+that same UI against the GraphQL fixture for add, rename, check/uncheck and
+reload. Durable persistence and real identity are still open.
