@@ -12,6 +12,7 @@ const schema = buildSchema(`
   type Query { projectTasks(projectId: ID!): ProjectTasks }
   type Mutation {
     addTask(projectId: ID!, revision: Int!, taskId: ID!, title: String!): ProjectTasks
+    renameTask(projectId: ID!, revision: Int!, taskId: ID!, title: String!): ProjectTasks
     setTaskDone(projectId: ID!, revision: Int!, taskId: ID!, done: Boolean!): ProjectTasks
   }
 `);
@@ -77,6 +78,10 @@ export function createFixtureGraphQL(store: ChecklistStore) {
               taskId,
               title,
             }),
+          ),
+        renameTask: ({ projectId, revision, taskId, title }: TaskParams & { title: string }) =>
+          run((principal) =>
+            checklist.change(principal, projectId, revision, { type: 'rename', taskId, title }),
           ),
         setTaskDone: ({
           projectId,

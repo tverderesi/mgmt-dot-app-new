@@ -38,7 +38,7 @@ function TaskTitleEditor({ editor, pending }: { editor: TaskEditor; pending: boo
   </form>;
 }
 
-export function TaskList({ heading, tasks, pending, editLabel, onStartRename, editor, onTaskToggle, form, limitMessage, error, note }: {
+export function TaskList({ heading, tasks, pending, editLabel, onStartRename, editor, onTaskToggle, form, limitMessage, error, conflict, note }: {
   heading: string;
   tasks: readonly (Task & { statusLabel: string })[];
   pending: boolean;
@@ -51,6 +51,7 @@ export function TaskList({ heading, tasks, pending, editLabel, onStartRename, ed
     onChange: (value: string) => void; onSubmit: FormEventHandler<HTMLFormElement>;
   };
   limitMessage?: string; error?: string; note: string;
+  conflict?: { message: string; label: string; pending: boolean; onRefresh: () => void };
 }) {
   const headingId = useId();
   return <section className="collection" aria-labelledby={headingId}>
@@ -78,7 +79,9 @@ export function TaskList({ heading, tasks, pending, editLabel, onStartRename, ed
       <Button type="submit" disabled={form.disabled}>{form.submitLabel}</Button>
     </form>
     {limitMessage && <p>{limitMessage}</p>}
-    {error && <p role="alert">{error}</p>}
+    {conflict ? <p role="status">{conflict.message}{' '}
+      <Button type="button" className="task-rename-action" disabled={conflict.pending} onClick={conflict.onRefresh}>{conflict.label}</Button>
+    </p> : error && <p role="alert">{error}</p>}
     <p className="local-note">{note}</p>
   </section>;
 }

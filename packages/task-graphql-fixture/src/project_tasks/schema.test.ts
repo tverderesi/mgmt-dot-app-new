@@ -242,3 +242,23 @@ test('storage errors expose a safe error and do not change the saved fixture', a
   });
   assert.equal(retry.errors, undefined);
 });
+
+test('rename is revisioned and retains identity, position and completion', async () => {
+  const { execute } = scenario();
+  const source = `mutation Rename($projectId: ID!, $revision: Int!, $taskId: ID!, $title: String!) {
+    renameTask(projectId: $projectId, revision: $revision, taskId: $taskId, title: $title) { ${selection} }
+  }`;
+  const args = { source, variables: { ...addVariables, taskId: task.id } };
+  const denied = await execute({ ...args, actor: bob });
+  assert.equal(denied.errors?.[0]?.extensions.code, 'NOT_FOUND');
+  const renamed = await execute({ ...args, actor: alice });
+  assert.equal(renamed.errors, undefined);
+  const fresh = await read(execute);
+  assert.deepEqual(JSON.parse(JSON.stringify(fresh)), {
+    projectId: 'sample-a', revision: 1,
+    tasks: [{ ...task, title: 'Review fixture' }],
+  });
+  const stale = await execute({ ...args, actor: alice });
+  assert.equal(stale.errors?.[0]?.extensions.code, 'CONFLICT');
+  assert.deepEqual(await read(execute), fresh);
+});

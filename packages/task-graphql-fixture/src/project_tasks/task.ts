@@ -6,6 +6,7 @@ export type ProjectTasks = Readonly<{
 }>;
 export type TaskChange =
   | { type: 'add'; taskId: string; title: string }
+  | { type: 'rename'; taskId: string; title: string }
   | { type: 'set-done'; taskId: string; done: boolean };
 
 export type TaskErrorCode = 'NOT_FOUND' | 'INVALID_INPUT' | 'CONFLICT';
@@ -37,6 +38,14 @@ export function applyChange(
     return [...project.tasks, { id: change.taskId, title, done: false }];
   }
   if (!task) throw new TaskError('NOT_FOUND');
+  if (change.type === 'rename') {
+    const title = change.title.trim();
+    if (!title || title.length > 120) throw new TaskError('INVALID_INPUT');
+    if (task.title === title) return project.tasks;
+    return project.tasks.map((entry) =>
+      entry.id === change.taskId ? { ...entry, title } : entry,
+    );
+  }
   if (task.done === change.done) return project.tasks;
   return project.tasks.map((entry) =>
     entry.id === change.taskId ? { ...entry, done: change.done } : entry,
