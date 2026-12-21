@@ -3,7 +3,7 @@ import { z } from 'zod';
 const client = z.object({ id: z.string().min(1), name: z.string().min(1) });
 const project = client.extend({ clientId: z.string().min(1) });
 
-export const dashboardSchema = z.object({ clients: z.array(client), projects: z.array(project) }).refine(
+export const sampleCatalogSchema = z.object({ clients: z.array(client), projects: z.array(project) }).refine(
   ({ clients, projects }) => {
     const clientIds = new Set(clients.map(({ id }) => id));
     return clientIds.size === clients.length &&
@@ -12,5 +12,3 @@ export const dashboardSchema = z.object({ clients: z.array(client), projects: z.
   },
   'Dashboard relationships must use unique IDs and reference an existing client',
 );
-
-export type Dashboard = z.infer<typeof dashboardSchema>;

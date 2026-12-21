@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint src --ext .ts,.tsx --max-warnings=0",
-    "test": "node --import tsx --test src/features/dashboard/entities/dashboard.test.ts src/features/project_workspace/service.test.ts src/design_system/theme.test.ts"
+    "test": "node --import tsx --test src/fixtures/catalog-contract.test.ts src/features/client_workspace/entities/client-workspace.test.ts src/features/project_workspace/service.test.ts src/design_system/theme.test.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.0.0",

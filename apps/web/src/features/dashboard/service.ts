@@ -1,7 +1,7 @@
 import { sampleClients, sampleProjects } from '../../fixtures/project-catalog';
-import { dashboardSchema } from './entities/dashboard';
+import { sampleCatalogSchema } from '../../fixtures/catalog-contract';
 
 export async function readDashboard(signal: AbortSignal) {
   signal.throwIfAborted();
-  return dashboardSchema.parse({ clients: sampleClients, projects: sampleProjects });
+  return sampleCatalogSchema.parse({ clients: sampleClients, projects: sampleProjects });
 }
