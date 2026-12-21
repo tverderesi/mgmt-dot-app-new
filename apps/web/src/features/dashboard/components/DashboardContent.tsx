@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { WorkspaceState } from '../../../design_system/components/WorkspaceLayout';
-import { Collection, CollectionCard } from './Collection';
+import { Collection, CollectionCard } from '../../../design_system/components/Collection';
 import { useDashboard } from '../store';
 
 export function DashboardContent() {
@@ -28,7 +28,13 @@ export function DashboardContent() {
       </Collection>
       <Collection title={t('clients')} count={clients.length}
         countLabel={clients.length.toLocaleString(i18n.language)} empty={t('emptyClients')}>
-        {clients.map((client) => <CollectionCard key={client.id} title={client.name} />)}
+        {clients.map((client) => <CollectionCard key={client.id} title={client.name}
+          action={{
+            href: `/?client=${encodeURIComponent(client.id)}`,
+            label: t('openClient'),
+            accessibleLabel: t('openNamedClient', { name: client.name }),
+            tooltip: { title: t('clientTooltipTitle'), body: t('clientTooltipBody') },
+          }} />)}
       </Collection>
     </>
   );
