@@ -1,4 +1,5 @@
-import { sampleClients, sampleProjects } from '../../fixtures/project-catalog';
+import { sampleProjects } from '../../fixtures/project-catalog';
+import { readSampleClients } from '../../fixtures/client-names';
 import { projectSchema, tasksSchema, updateTasks, type Change } from './entities/project';
 
 type TaskStorage = Pick<Storage, 'getItem' | 'setItem'>;
@@ -9,7 +10,7 @@ export function loadProject(id: string, storage: TaskStorage) {
   const project = sampleProjects.find((record) => record.id === id);
   if (!project) return null;
 
-  const client = sampleClients.find((record) => record.id === project.clientId)?.name;
+  const client = readSampleClients(storage).find((record) => record.id === project.clientId)?.name;
   const initial = project.jobs.map((title, index) => ({ id: `seed-${index}`, title, done: index === 0 }));
   let saved = null;
   try {
