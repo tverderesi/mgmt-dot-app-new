@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { sampleClients, sampleProjects } from '../../fixtures/project-catalog';
+import { sampleProjects } from '../../fixtures/project-catalog';
+import { browserClientNameStorage, readSampleClients } from '../../fixtures/client-names';
 import { projectSchema, tasksSchema, type Change, type Project } from './entities/project';
 
 const revisionedTasks = z.object({
@@ -40,7 +41,7 @@ export async function loadFixtureProject(id: string): Promise<FixtureProject | n
   const checklist = await request('projectTasks',
     `query Open($projectId: ID!) { projectTasks(projectId: $projectId) { ${selection} } }`, { projectId: id }, id);
   if (!checklist) return null;
-  const client = sampleClients.find((entry) => entry.id === project.clientId)?.name;
+  const client = readSampleClients(browserClientNameStorage).find((entry) => entry.id === project.clientId)?.name;
   return { ...projectSchema.parse({ ...project, client, tasks: checklist.tasks }), revision: checklist.revision };
 }
 

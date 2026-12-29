@@ -38,7 +38,7 @@ The [dashboard](apps/web/src/features/dashboard/README.md) and
 original pattern, logo, rosé-gold palette, project/client collections and a
 local task checklist with title editing. The [client workspace](apps/web/src/features/client_workspace/README.md)
 links each sample client to just their own projects and the existing checklist.
-Task notes, search/filter and client editing are still open. The archived components are the visual reference; port
+Sample client name editing is saved in the browser only and appears across the dashboard and project detail. Task notes, search/filter, other client fields, and durable client persistence are still open. The archived components are the visual reference; port
 standalone presentation where possible before replacing its old data wiring.
 Keep the full milestones open: further archived screens, visual parity, and
 isolated GraphQL persistence still need verification.
