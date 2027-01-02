@@ -32,6 +32,11 @@ The validated `rename` change preserves the task ID, status, position and
 derived project progress. This writes only to the same browser-local sample
 project. It does not add a server or sync capability.
 
+Verify the built local checklist with `python3 tests/browser/project_workspace.py`
+against the loopback preview after `npm run build --workspace @repo/web`. This
+checks failed add/rename recovery, cancel, identity and progress, reload, and
+separate project/browser contexts; see the [PStack map](../../../../../docs/pstack.md).
+
 ## Rehearse the workspace against GraphQL
 
 Run `npm exec --workspace @repo/web -- vite --mode graphql-fixture --config vite.graphql-fixture.config.mjs`
