@@ -65,6 +65,11 @@ with sync_playwright() as p:
         "variables": {},
     }).status == 403
 
+    # The two competing contexts are no longer needed. Release their renderer
+    # resources before the independent locale checks; the fixture server stays live.
+    desktop.close()
+    phone.close()
+
     for locale, note in (
         ("pt-BR", "As tarefas fictícias ficam salvas até o servidor de teste parar."),
         ("es", "Las tareas ficticias se guardan hasta que se detiene el servidor de prueba."),
